@@ -1,3 +1,5 @@
+import java.util.regex.Pattern;
+
 /**
  * Exercise (Chapter 14: Regular Expressions) — writing patterns and matching.
  *
@@ -21,7 +23,9 @@ public class Validators {
    */
   public static boolean isEmail(String input) {
     // TODO: return input.matches("...") with an appropriate pattern.
-    return false;
+    Pattern email =
+            Pattern.compile("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}");
+    return input.matches(String.valueOf(email));
   }
 
   /**
@@ -34,7 +38,9 @@ public class Validators {
    */
   public static boolean isPhoneNumber(String input) {
     // TODO
-    return false;
+    Pattern phoneNUmber =
+            Pattern.compile("[0-9]{3,}-[0-9]{3,}-[0-9]{4,}");
+    return input.matches(String.valueOf(phoneNUmber));
   }
 
   /**
@@ -47,6 +53,8 @@ public class Validators {
    */
   public static boolean isJavaVariableName(String input) {
     // TODO
-    return false;
+    Pattern javaVariableName =
+            Pattern.compile("[a-zA-z_$][a-zA-z0-9_$]*");
+    return input.matches(String.valueOf(javaVariableName));
   }
 }
