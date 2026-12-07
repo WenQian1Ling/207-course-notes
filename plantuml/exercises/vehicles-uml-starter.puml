@@ -26,4 +26,22 @@ interface Chargeable {
 '       (with their fields and methods), then add the arrows between all four
 '       types.
 
+abstract class Vehicle{
+    # make : String
+    + abstract maxSpeed() : int
+}
+
+class Car{
+    + maxSpeed() : int
+}
+
+class ElectricCar{
+    + maxSpeed() : int
+    + charge() : void
+}
+
+Vehicle   <|-- Car
+Vehicle   <|-- ElectricCar
+Chargeable <|.. ElectricCar
+
 @enduml

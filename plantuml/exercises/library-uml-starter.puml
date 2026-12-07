@@ -27,19 +27,66 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
-' TODO: add boxes for Book and DVD. What differs between them — a whole class,
+' TODO: add boxes for Book and c. What differs between them — a whole class,
 '       or just the value of a loan-period field?
+
+class Book{
+  - loanPeriod : int
+  + getLoanPeriod() : int
+}
+
+class DVD{
+  - loan-period : int
+  + getLoanPeriod() : int
+}
 
 ' TODO: reference-only items cannot be borrowed at all. Decide how to say that
 '       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
 '       only some items realize?
 
+interface Borrowable{
+ + borrow() : void
+ }
+
 ' TODO: add Member and Librarian. What do they have in common? Add the common
 '       supertype if you think one is warranted.
+
+abstract class LibraryUser {
+    - userID : String
+    - name : String
+    + logIn() : boolean
+}
+
+class Member {
+    - lateFee : double
+    + placeHold(item : Item) : void
+}
+
+class Librarian {
+    + addItem(item : Item) : void
+    + waiveLateFee(member : Member) : void
+}
 
 ' TODO: add whatever represents a hold, and connect it to the classes that need
 '       to know about it.
 
+class Hold {
+    - holdID : String
+    - datePlaced : Date
+}
+
+Hold --- Item
+Hold --- Member
+
 ' TODO: add the arrows between all of your types.
+
+ item  <|-- Book
+ item  <|-- DVD
+
+ Borrowable <|.. Book
+ Borrowable <|.. DVD
+
+ LibraryUser <|-- Member
+ LibraryUser <|-- Librarian
 
 @enduml
