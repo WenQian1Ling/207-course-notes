@@ -77,8 +77,6 @@ class Hold {
     - datePlaced : Date
 }
 
-Hold --- Item
-Hold --- Member
 
 ' TODO: add the arrows between all of your types.
 
@@ -89,7 +87,10 @@ Hold --- Member
  Borrowable <|.. Book
  Borrowable <|.. DVD
 
- LibraryUser <|-- Member
- LibraryUser <|-- Librarian
+LibraryUser <|-- Member
+LibraryUser <|-- Librarian
+
+Member "1" -- "0..*" Hold : places
+Item "1" -- "0..*" Hold : is held for
 
 @enduml
