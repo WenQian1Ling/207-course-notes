@@ -31,12 +31,12 @@ abstract class Item {
 '       or just the value of a loan-period field?
 
 class Book{
-  - loanPeriod : int
+  - loanPeriod : int = 3 {readOnly}
   + getLoanPeriod() : int
 }
 
 class DVD{
-  - loanPeriod : int
+  - loanPeriod : int = 1 {readOnly}
   + getLoanPeriod() : int
 }
 
@@ -47,21 +47,23 @@ class DVD{
 class ReferenceOnlyItem{}
 
 interface Borrowable{
- + borrow() : void
- }
+    + borrow(member: Member) : void
+}
 
 ' TODO: add Member and Librarian. What do they have in common? Add the common
 '       supertype if you think one is warranted.
 
 abstract class LibraryUser {
-    - userID : String
     - name : String
-    + logIn() : boolean
+    + getName() : String
 }
 
 class Member {
+    - memberNumber : String
     - lateFee : double
     + placeHold(item : Item) : void
+    + borrow(item: Borrowable) : void
+    + logIn() : void
 }
 
 class Librarian {
@@ -73,19 +75,21 @@ class Librarian {
 '       to know about it.
 
 class Hold {
-    - holdID : String
-    - datePlaced : Date
+    - libraryUser : LibraryUser
+    - item : Item
+    + getLibraryUser() : LibraryUser
+    + getItem() : Item
 }
 
 
 ' TODO: add the arrows between all of your types.
 
- Item  <|-- Book
- Item  <|-- DVD
- Item <|-- ReferenceOnlyItem
+Item  <|-- Book
+Item  <|-- DVD
+Item  <|-- ReferenceOnlyItem
 
- Borrowable <|.. Book
- Borrowable <|.. DVD
+Borrowable <|.. Book
+Borrowable <|.. DVD
 
 LibraryUser <|-- Member
 LibraryUser <|-- Librarian
