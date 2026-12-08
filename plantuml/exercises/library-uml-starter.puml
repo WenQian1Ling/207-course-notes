@@ -36,13 +36,15 @@ class Book{
 }
 
 class DVD{
-  - loan-period : int
+  - loanPeriod : int
   + getLoanPeriod() : int
 }
 
 ' TODO: reference-only items cannot be borrowed at all. Decide how to say that
 '       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
 '       only some items realize?
+
+class ReferenceOnlyItem{}
 
 interface Borrowable{
  + borrow() : void
@@ -80,8 +82,9 @@ Hold --- Member
 
 ' TODO: add the arrows between all of your types.
 
- item  <|-- Book
- item  <|-- DVD
+ Item  <|-- Book
+ Item  <|-- DVD
+ Item <|-- ReferenceOnlyItem
 
  Borrowable <|.. Book
  Borrowable <|.. DVD
